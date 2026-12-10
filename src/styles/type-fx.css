@@ -1,0 +1,227 @@
+/* 1. Gradient-filled animated text */
+.fx-grad {
+  background: var(--grad);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-grad-drift 8s ease-in-out infinite alternate;
+}
+
+@keyframes fx-grad-drift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 2. Hollow outline text with left-to-right neon fill on parent hover */
+.fx-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--chalk);
+  background-image: linear-gradient(90deg, var(--signal) 0%, var(--signal) 50%, transparent 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.7s var(--ease);
+}
+
+.fx-outline-parent:hover .fx-outline,
+.fx-outline:hover {
+  background-position: 0% 0;
+}
+
+/* 3. Delicate italic serif contrast accent */
+.fx-serif {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-size: 1.08em;
+}
+
+/* 4. Split-char rise */
+[data-split] {
+  overflow: hidden;
+  overflow: clip;
+}
+
+[data-split] .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+[data-split] .ch {
+  display: inline-block;
+  transform: translateY(110%) rotate(8deg);
+  opacity: 0;
+  transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
+  transition-delay: var(--ch-delay, 0ms);
+}
+
+[data-split].is-split-visible .ch {
+  transform: translateY(0) rotate(0deg);
+  opacity: 1;
+}
+
+/* 6. Variable weight hover */
+.fx-weight .ch {
+  font-variation-settings: "wght" var(--ch-wght, 800);
+}
+
+/* 7. Glitch slice (used on LAB) */
+.fx-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.fx-glitch::before,
+.fx-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-text-stroke: 0;
+}
+
+.fx-glitch.is-glitching::before {
+  opacity: 0.9;
+  color: var(--teal);
+  transform: translateX(-4px);
+  clip-path: inset(12% 0 56% 0);
+}
+
+.fx-glitch.is-glitching::after {
+  opacity: 0.9;
+  color: var(--blue);
+  transform: translateX(4px);
+  clip-path: inset(58% 0 14% 0);
+}
+
+/* 8. Infinite marquee */
+.marquee {
+  border-top: 1px solid rgba(238, 241, 244, 0.15);
+  border-bottom: 1px solid rgba(238, 241, 244, 0.15);
+  background: var(--ink);
+  color: var(--chalk);
+  overflow: hidden;
+  padding: clamp(1rem, 2.2vw, 1.8rem) 0;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding-right: clamp(1.5rem, 3.5vw, 3.5rem);
+}
+
+.marquee__item {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.marquee__item.fx-serif {
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7.6vw, 7.6rem);
+}
+
+.marquee__logo {
+  width: clamp(2.2rem, 5.5vw, 5.5rem);
+  height: clamp(2.2rem, 5.5vw, 5.5rem);
+  flex: none;
+}
+
+/* 9. Word opacity reveal */
+.word-reveal__word {
+  opacity: 0.14;
+  transition: opacity 0.4s var(--ease);
+}
+
+.word-reveal__word.is-lit {
+  opacity: 1;
+}
+
+/* Generic IntersectionObserver reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-grad {
+    animation: none;
+  }
+
+  .fx-glitch::before,
+  .fx-glitch::after {
+    display: none;
+  }
+
+  [data-split] .ch {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .word-reveal__word {
+    opacity: 1;
+    transition: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee__track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .marquee__track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+    padding: 0 var(--pad);
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

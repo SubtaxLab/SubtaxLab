@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubtexLab — App</title>
+  <meta name="description" content="SubtexLab sealed runtime console: seal capsules, review verdicts, verify signatures, and manage escrow.">
+  <meta property="og:title" content="SubtexLab — App">
+  <meta property="og:description" content="SubtexLab sealed runtime console: seal capsules, review verdicts, verify signatures, and manage escrow.">
+  <meta property="og:image" content="/og-image.png">
+  <meta name="theme-color" content="#07080C">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="180x180" href="/favicon-180.png">
+  <link rel="apple-touch-icon" href="/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="app">
+  <a class="skip" href="#view">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="App navigation"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <div id="wrong-network-bar" class="wrong-network-bar" role="alert" hidden></div>
+      <div id="treasury-mismatch-bar" class="treasury-mismatch-bar" role="alert" hidden></div>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script type="module" src="/src/app/main.js"></script>
+</body>
+</html>

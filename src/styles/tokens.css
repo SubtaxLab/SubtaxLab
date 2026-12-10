@@ -1,0 +1,28 @@
+:root {
+  /* colour */
+  --ink:      #07080C;   /* near-black, slightly blue */
+  --ink-2:    #0E1118;   /* raised dark panels */
+  --ink-3:    #161A24;   /* cards on dark */
+  --chalk:    #EEF1F4;   /* light text / light section */
+  --silver:   #C4C9D1;
+  --steel:    #8A919C;
+  --blue:     #2F3FA8;   /* logo royal blue */
+  --teal:     #17C3A2;   /* logo teal */
+  --signal:   #2BFFC6;   /* neon accent – use sparingly */
+  --grad:     linear-gradient(120deg, #17C3A2 0%, #2B8FB8 45%, #2F3FA8 100%);
+  --grad-silver: linear-gradient(180deg, #F4F6F8 0%, #9AA1AC 100%);
+
+  /* type */
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-serif:   "Instrument Serif", "Times New Roman", serif;
+  --f-body:    "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* layout */
+  --pad: clamp(1rem, 2.2vw, 2rem);
+  --rule: 1px solid currentColor;
+
+  /* motion */
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --ease-snap: cubic-bezier(.7, 0, .2, 1);
+}

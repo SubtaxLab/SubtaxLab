@@ -1,0 +1,256 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  background-color: var(--ink);
+  color: var(--chalk);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ink);
+  color: var(--chalk);
+  font-family: var(--f-body);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dt,
+dd {
+  margin: 0;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.section--teal :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: var(--pad);
+  z-index: 200;
+  padding: 0.75rem 1.1rem;
+  background: var(--signal);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: top 0.15s var(--ease);
+}
+
+.skip-link:focus {
+  top: var(--pad);
+}
+
+/* Mono caps style */
+.mono {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Bullet label */
+.bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.bullet::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  flex: none;
+  background: currentColor;
+  animation: bullet-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes bullet-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Live square pulse for hero core count */
+.live-dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--signal);
+  margin-right: 0.45em;
+  vertical-align: middle;
+  animation: live-blink 1.4s steps(2, start) infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Fixed WebGL canvas */
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.no-webgl #gl {
+  display: none;
+}
+
+/* Theme surfaces */
+.section--ink {
+  background: var(--ink);
+  color: var(--chalk);
+}
+
+.section--ink2 {
+  background: var(--ink-2);
+  color: var(--chalk);
+}
+
+.section--light {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.section--teal {
+  background: var(--teal);
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  .section--light {
+    background: var(--ink-2);
+    color: var(--chalk);
+  }
+}
+
+/* Sticky pin wrapper */
+.pin {
+  position: relative;
+  height: calc(100vh + var(--pin-vh, 200) * 1vh);
+}
+
+.pin__inner {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@media (max-width: 759px), (prefers-reduced-motion: reduce) {
+  .pin {
+    height: auto;
+  }
+
+  .pin__inner {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .bullet::before,
+  .live-dot {
+    animation: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
