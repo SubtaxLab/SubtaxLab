@@ -287,7 +287,7 @@
 }
 
 .topbar__search {
-  flex: 0 1 360px;
+  flex: 0 1 280px;
   min-width: 0;
   height: 36px;
   padding: 0 10px;
@@ -342,6 +342,36 @@
   text-transform: uppercase;
   color: var(--chalk);
   white-space: nowrap;
+}
+
+.topbar__ca {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.topbar__ca svg {
+  color: var(--signal);
+  flex: none;
+}
+
+.topbar__ca:hover,
+.topbar__ca:focus-visible,
+.topbar__ca.is-copied {
+  border-color: var(--signal);
+  color: var(--signal);
 }
 
 .runtime-pill__dot {
@@ -639,6 +669,7 @@
     display: none;
   }
 
+  .topbar__ca,
   .runtime-pill,
   .wallet-net-tag {
     display: none;

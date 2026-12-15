@@ -1,3 +1,4 @@
+import { TOKEN_CA } from '../../content.js';
 import { ESCROW_ADDRESS, EXPLORER, NETWORK } from '../../shared/chain/config.js';
 import { switchToTargetNetwork } from '../../shared/chain/wallet.js';
 import { STRINGS } from '../content/strings.js';
@@ -86,6 +87,36 @@ export function initTopbar(sidebarCtrl) {
           h('span', { className: 'runtime-pill__dot', 'aria-hidden': 'true' }),
           h('span', null, 'Escrow: not set')
         );
+
+  const shortCA = `${TOKEN_CA.slice(0, 6)}…${TOKEN_CA.slice(-4)}`;
+  let caResetTimer = 0;
+  const caLabel = h('span', null, `CA: ${shortCA}`);
+  const caPill = h(
+    'button',
+    {
+      type: 'button',
+      className: 'topbar__ca',
+      title: `Copy Contract Address: ${TOKEN_CA}`,
+      'aria-label': `Copy Contract Address ${TOKEN_CA}`,
+      onClick: async () => {
+        try {
+          await navigator.clipboard.writeText(TOKEN_CA);
+        } catch {
+          // ignore if blocked
+        }
+        clearTimeout(caResetTimer);
+        caLabel.textContent = 'COPIED ✓';
+        caPill.classList.add('is-copied');
+        toast('Token CA copied', { variant: 'ok' });
+        caResetTimer = setTimeout(() => {
+          caLabel.textContent = `CA: ${shortCA}`;
+          caPill.classList.remove('is-copied');
+        }, 1600);
+      },
+    },
+    icon('copy', 13),
+    caLabel
+  );
 
   // Notifications bell
   const notifWrap = h('div', { className: 'notif-wrap' });
@@ -205,7 +236,7 @@ export function initTopbar(sidebarCtrl) {
   topbar.appendChild(h('div', { className: 'topbar__left' }, menuBtn, crumbEl));
   topbar.appendChild(searchBtn);
   topbar.appendChild(
-    h('div', { className: 'topbar__right' }, runtimePill, notifWrap, createWalletMenu())
+    h('div', { className: 'topbar__right' }, caPill, runtimePill, notifWrap, createWalletMenu())
   );
 
   store.subscribe('route', renderCrumb);

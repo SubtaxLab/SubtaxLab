@@ -27,7 +27,8 @@ async function writeClipboard(text) {
 export function initCopyButtons() {
   const buttons = document.querySelectorAll('[data-copy-btn]');
   for (const btn of buttons) {
-    const defaultLabel = btn.dataset.copyDefault || btn.textContent;
+    const labelEl = btn.querySelector('[data-copy-label]') || btn;
+    const defaultLabel = btn.dataset.copyDefault || labelEl.textContent;
     const copiedLabel = btn.dataset.copyCopied || 'Copied';
     let timer = 0;
 
@@ -40,10 +41,14 @@ export function initCopyButtons() {
       await writeClipboard(text);
 
       clearTimeout(timer);
-      btn.textContent = copiedLabel;
+      labelEl.textContent = copiedLabel;
+      btn.classList.add('is-copied');
       timer = setTimeout(() => {
-        btn.textContent = defaultLabel;
-        btn.dataset.scrambleOriginal = defaultLabel;
+        labelEl.textContent = defaultLabel;
+        btn.classList.remove('is-copied');
+        if (btn.dataset.scrambleOriginal !== undefined) {
+          btn.dataset.scrambleOriginal = defaultLabel;
+        }
       }, 1600);
     });
   }

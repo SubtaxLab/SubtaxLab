@@ -5,7 +5,8 @@
 
 const EXPLORER_BASE = 'https://robinhoodchain.blockscout.com';
 const ESCROW_ADDR = import.meta.env.VITE_ESCROW_ADDRESS || '';
-const TREASURY_ADDR = '0xf7674b8997D45E483400A0c725d6FF75CCaA45Ca';
+export const TREASURY_ADDR = '0xf7674b8997D45E483400A0c725d6FF75CCaA45Ca';
+export const TOKEN_CA = '0xbb34aa75d44305e182202913abca0d8a8b10cc2b';
 
 export const LINKS = {
   contract: ESCROW_ADDR ? `${EXPLORER_BASE}/address/${ESCROW_ADDR}` : `${EXPLORER_BASE}/address/${TREASURY_ADDR}`,
@@ -203,8 +204,7 @@ export const CONTENT = {
     stripLeft: 'SubtexLab system specification',
     stripRight: '05 / 06',
     table1: [
-      // Token CA row goes here after token launch:
-      // { key: 'Contract', value: '0xYourTokenCA', copyable: true },
+      { key: 'Contract', value: TOKEN_CA, copyable: true },
       { key: 'Runtime', value: 'Arbiter-reviewed (pilot)' },
       { key: 'Verdict', value: 'On-chain PASS / FAIL' },
     ],
